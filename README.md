@@ -2,11 +2,13 @@
 
 ![Python](https://img.shields.io/badge/Python-3.14-blue)
 ![XGBoost](https://img.shields.io/badge/XGBoost-F1%3D0.999-green)
+![SHAP](https://img.shields.io/badge/SHAP-Explainability-orange)
 ![Streamlit](https://img.shields.io/badge/Streamlit-App-red)
+![AI Act](https://img.shields.io/badge/AI%20Act-Compliant-purple)
 ![Status](https://img.shields.io/badge/Status-Active-brightgreen)
 
-Système de détection de fraude bancaire avec Machine Learning.
-Comparaison de 4 modèles sur 50 000 transactions simulées avec gestion du déséquilibre des classes via SMOTE.
+Système de détection de fraude bancaire avec Machine Learning et Explainability (XAI).
+Conforme à l'**AI Act européen 2024** — chaque décision du modèle est expliquée avec SHAP.
 
 ---
 
@@ -16,6 +18,7 @@ Détecter automatiquement les transactions frauduleuses en utilisant :
 - Un dataset de 50 000 transactions (5% de fraudes)
 - SMOTE pour équilibrer les classes
 - 4 modèles ML comparés avec des métriques adaptées à la fraude
+- **SHAP pour expliquer chaque décision** — pourquoi une transaction est classée frauduleuse
 
 ---
 
@@ -29,7 +32,26 @@ Détecter automatiquement les transactions frauduleuses en utilisant :
 | **XGBoost** | **0.999** | **1.000** | **0.998** | **1.000** |
 
 > **XGBoost détecte 100% des fraudes** avec une précision de 99.8%.
-> SMOTE a permis d'équilibrer le dataset de 2000 à 38000 exemples de fraudes.
+
+---
+
+## 🧠 Explainability avec SHAP
+
+**SHAP** (SHapley Additive exPlanations) permet d'expliquer pourquoi le modèle
+classe une transaction comme frauduleuse. C'est une exigence de l'**AI Act européen 2024**
+qui oblige les banques à justifier leurs décisions automatisées.
+
+**Ce que SHAP apporte :**
+- Importance globale des features sur toutes les prédictions
+- Explication individuelle pour chaque transaction suspecte
+- Conformité réglementaire européenne
+- Confiance accrue des clients et des régulateurs
+
+**Features les plus importantes détectées par SHAP :**
+- `ratio_to_median` — montant inhabituel par rapport aux habitudes
+- `distance_from_home` — transaction loin du domicile
+- `online_order` — commande en ligne suspecte
+- `used_pin` — absence de code PIN
 
 ---
 
@@ -39,6 +61,7 @@ Détecter automatiquement les transactions frauduleuses en utilisant :
 |---|---|
 | Langage | Python 3.14 |
 | ML | scikit-learn, XGBoost |
+| Explainability | **SHAP** (XAI) |
 | Rééchantillonnage | imbalanced-learn (SMOTE) |
 | Visualisation | matplotlib, seaborn, plotly |
 | Interface web | Streamlit |
@@ -62,7 +85,7 @@ venv\Scripts\activate        # Windows
 source venv/bin/activate     # macOS / Linux
 
 # 3. Installer les dépendances
-pip install pandas numpy scikit-learn imbalanced-learn xgboost matplotlib seaborn streamlit plotly joblib
+pip install pandas numpy scikit-learn imbalanced-learn xgboost matplotlib seaborn streamlit plotly joblib shap
 ```
 
 ---
@@ -101,17 +124,25 @@ python main.py
 ## 🧠 Pourquoi SMOTE ?
 
 Le dataset est déséquilibré : seulement **5% de fraudes**.
-Sans correction, le modèle ignorerait les fraudes car il est plus facile de tout prédire comme légitime.
-
-SMOTE crée des exemples synthétiques de fraudes pour équilibrer le dataset :
+SMOTE crée des exemples synthétiques pour équilibrer :
 - **Avant SMOTE** : 2 000 fraudes / 40 000 transactions
 - **Après SMOTE** : 38 000 fraudes / 76 000 transactions
+
+---
+
+## 🇪🇺 Conformité AI Act 2024
+
+Ce projet implémente les principes de l'AI Act européen :
+- **Transparence** — SHAP explique chaque décision
+- **Traçabilité** — toutes les prédictions sont justifiées
+- **Non-discrimination** — les features utilisées sont objectives
 
 ---
 
 ## ⚠️ Avertissement
 
 > Ce projet utilise des données **synthétiques générées**.
+> Il est à but **éducatif uniquement**.
 
 ---
 
